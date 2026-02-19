@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوتنامه ازدواج ندا و توحید</title>
+<style>
+/* ======= CSS ======= */
+body, html {
+  margin:0; padding:0;
+  height:100%;
+  font-family: 'Vazir', sans-serif;
+  background: linear-gradient(to bottom, #ffe6f0, #fff);
+  overflow:hidden;
+}
+
+.container {
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+.overlay {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  text-align:center;
+  background: rgba(255,255,255,0.85);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+.overlay h1 {
+  font-size:2.5em;
+  color:#d6336c;
+  margin-bottom:10px;
+}
+
+.overlay p {
+  font-size:1.2em;
+  color:#333;
+  margin:5px 0;
+}
+
+/* افکت قلب‌های پاپی */
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity:1; }
+  100% { transform: translateY(-800px) rotate(360deg); opacity:0; }
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  color: #ff4d6d;
+  animation: float 6s linear infinite;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="overlay">
+    <h1>ندا ❤️ توحید</h1>
+    <p>زمان: ۱۴۰۵/۰۱/۰۶ | پنجشنبه</p>
+    <p>آدرس: سربالایی ولیعصر روبروی خیابان فروغی، دفتر ازدواج شماره ۳۰ تبریز</p>
+    <p>با عشق شما را دعوت می‌کنیم تا در این روز خاص همراه ما باشید.</p>
+  </div>
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+  </audio>
+</div>
+
+<script>
+// ======= JS =======
+// ایجاد قلب‌های پاپی
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+  heart.innerHTML = '❤️';
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+</body>
+</html>
