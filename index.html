@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوتنامه عقد توحید و ندا</title>
+
+<style>
+body{
+margin:0;
+font-family:tahoma;
+background:linear-gradient(135deg,#fff0f5,#ffe4e1,#fff);
+text-align:center;
+overflow:hidden;
+}
+
+/* کارت */
+.card{
+margin:60px auto;
+background:white;
+width:90%;
+max-width:420px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,.2);
+position:relative;
+z-index:2;
+}
+
+h1{
+color:#b76e79;
+margin-bottom:10px;
+}
+
+.names{
+font-size:28px;
+color:#d6336c;
+margin:15px 0;
+}
+
+.info{
+font-size:18px;
+line-height:2;
+color:#444;
+}
+
+/* قلب متحرک */
+.heart{
+position:fixed;
+bottom:-10px;
+color:#ff4d6d;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0) scale(0.8);}
+100%{transform:translateY(-110vh) scale(1.4);}
+}
+
+/* دکمه موزیک */
+button{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+background:#d6336c;
+color:white;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>به نام خالق عشق</h1>
+
+<p>
+سرانجام قصه‌ی آشنایی ما<br>
+به زیباترین فصل زندگی رسید...
+</p>
+
+<div class="names">
+توحید ♡ ندا
+</div>
+
+<div class="info">
+پنجشنبه ۶ فروردین ۱۴۰۵<br>
+ساعت ۱۸:۰۰<br><br>
+
+تبریز — سربالایی ولیعصر<br>
+روبروی خیابان فروغی<br>
+دفتر ازدواج شماره ۳۰
+</div>
+
+<audio id="music" autoplay loop>
+<source src="https://dl.dropboxusercontent.com/scl/fi/1q8n9l7d7y1q1e2y6a9lf/romantic.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()">پخش موزیک 🎵</button>
+
+</div>
+
+<script>
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* ساخت قلب ها */
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},8000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
